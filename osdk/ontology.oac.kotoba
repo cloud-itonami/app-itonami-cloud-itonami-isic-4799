@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4799
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nonstoreretailoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4799")
+  (:iri-base "https://itonami.cloud/ns/non-store-retail-operations#")
+
+  (class :non-store-retail-operations/RetailTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/transactionCode :non-store-retail-operations/saleAmount :non-store-retail-operations/quantitySold :non-store-retail-operations/paymentMethod :non-store-retail-operations/transactionTimestamp :non-store-retail-operations/isRefunded])
+    (:invariant "All retail transactions must be logged within 24 hours of occurrence and linked to their originating channel (route, machine, or session).")
+    (:meaning "governor"))
+
+  (class :non-store-retail-operations/DoorToDoorRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/routeCode :non-store-retail-operations/plannedStops :non-store-retail-operations/completedStops :non-store-retail-operations/coverageArea :non-store-retail-operations/routeTimestamp :non-store-retail-operations/isActive])
+    (:invariant "Route and fleet scheduling recommendations must account for inventory levels and compliance concern flags before proposing new assignments.")
+    (:meaning "advisor"))
+
+  (class :non-store-retail-operations/VendingMachineUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/machineCode :non-store-retail-operations/currentInventoryCount :non-store-retail-operations/revenuePerDay :non-store-retail-operations/installedLocation :non-store-retail-operations/lastServiceTimestamp :non-store-retail-operations/isOperational])
+    (:invariant "Supply orders must be placed at least 48 hours before projected stock depletion across any active vending machine or route.")
+    (:meaning "coordinator"))
+
+  (class :non-store-retail-operations/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/orderCode :non-store-retail-operations/vendorName :non-store-retail-operations/totalCost :non-store-retail-operations/itemsOrdered :non-store-retail-operations/orderTimestamp :non-store-retail-operations/isFulfilled])
+    (:invariant "Any compliance concern with severity level 4 or above must trigger an automatic review within 12 hours of flagging.")
+    (:meaning "monitor"))
+
+  (class :non-store-retail-operations/ComplianceConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/concernCode :non-store-retail-operations/severityLevel :non-store-retail-operations/description :non-store-retail-operations/flaggedTimestamp :non-store-retail-operations/isResolved])
+    (:invariant "Party plan sessions must have at least 3 confirmed attendees and a minimum of 2 demonstrated products before being scheduled.")
+    (:meaning "orchestrator"))
+
+  (class :non-store-retail-operations/PartyPlanSession
+    (:extends [:kotoba/Resource])
+    (:implements [:non-store-retail-operations/DomainGovernedArtifact])
+    (:primary-key :non-store-retail-operations/entityId)
+    (:required [:non-store-retail-operations/entityId :non-store-retail-operations/sessionCode :non-store-retail-operations/attendeeCount :non-store-retail-operations/demonstratedProducts :non-store-retail-operations/conversionRate :non-store-retail-operations/sessionTimestamp :non-store-retail-operations/isCompleted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A home-demonstration party-plan selling session organized by a representative, tracking attendance, demonstrations, and resulting orders."))
+
+  (relation :non-store-retail-operations/routeTransactions
+    (:from :non-store-retail-operations/DoorToDoorRoute)
+    (:to :non-store-retail-operations/RetailTransaction)
+    (:foreign-key :non-store-retail-operations/entityId))
+
+  (relation :non-store-retail-operations/machineInventoryOrders
+    (:from :non-store-retail-operations/VendingMachineUnit)
+    (:to :non-store-retail-operations/SupplyOrder)
+    (:foreign-key :non-store-retail-operations/entityId))
+
+  (relation :non-store-retail-operations/sessionOrders
+    (:from :non-store-retail-operations/PartyPlanSession)
+    (:to :non-store-retail-operations/RetailTransaction)
+    (:foreign-key :non-store-retail-operations/entityId))
+
+  (relation :non-store-retail-operations/concernFlags
+    (:from :non-store-retail-operations/RetailTransaction)
+    (:to :non-store-retail-operations/ComplianceConcern)
+    (:foreign-key :non-store-retail-operations/entityId))
+
+  (relation :non-store-retail-operations/routeMachineAssignments
+    (:from :non-store-retail-operations/DoorToDoorRoute)
+    (:to :non-store-retail-operations/VendingMachineUnit)
+    (:foreign-key :non-store-retail-operations/entityId))
+
+  (action :non-store-retail-operations/log-retail-transaction
+    (:target :non-store-retail-operations/RetailTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new sale or order transaction in the non-store retail channel with payment and quantity details."))
+
+  (action :non-store-retail-operations/activate-door-to-door-route
+    (:target :non-store-retail-operations/DoorToDoorRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a planned door-to-door selling route for a representative to begin scheduled stops."))
+
+  (action :non-store-retail-operations/flag-compliance-concern
+    (:target :non-store-retail-operations/ComplianceConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises a new compliance concern with severity classification for consumer-protection or local-economy review."))
+
+  (action :non-store-retail-operations/place-supply-order
+    (:target :non-store-retail-operations/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new inventory supply order to a registered vendor for replenishment across retail channels."))
+
+  (action :non-store-retail-operations/schedule-party-plan-session
+    (:target :non-store-retail-operations/PartyPlanSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules a new home-demonstration party-plan selling session with attendee and product planning."))
+
+  (action :non-store-retail-operations/service-vending-machine
+    (:target :non-store-retail-operations/VendingMachineUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records maintenance service on a vending machine unit, updating the last-service timestamp and operational status."))
+
+)

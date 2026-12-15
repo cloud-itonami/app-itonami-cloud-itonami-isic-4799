@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-479-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4799",
+  "ontologySha256": "ac5f9a806f40de5eed779dba3a185c680b55afff7b9a21a14164e4ab11bdbf71",
+  "ontologyMetadataSha256": "65603b8deee1513394338d2e202c847cdae2e3d55822bae43776e520b8ec96a6",
+  "sdkTreeSha256": "a7618f61325dacbc778ac58451fc15adaec216ee39f9c1315b622d9f8f62e66a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "93870331d12785529a710fa78ec4948956aaec2aacb3229da2ffa8e2915e263a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d856458754f9ec60e1448e830550b8b9a57aad88ca5ac779326e1b6434f5a5ca"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "942e70ab9dcbc2b07000c2eac6aa30a1c7f393e5233a8c0b5e6e93af1cf5041a"
+    },
+    {
+      "path": "sdk/ontology/actions/activateDoorToDoorRoute.ts",
+      "sha256": "d673d8d852845cc4bec248d9f209951b3d08adaf91a5dca246a627ee3abc46d3"
+    },
+    {
+      "path": "sdk/ontology/actions/flagComplianceConcern.ts",
+      "sha256": "9d98846fab0898a27e22ecea35975b43f97181e669d6bddd12d23a125b32363d"
+    },
+    {
+      "path": "sdk/ontology/actions/logRetailTransaction.ts",
+      "sha256": "9dda73e601aaac8d2a0e55beacf6df6c6dde900639a55879fbcb97b3c7a10101"
+    },
+    {
+      "path": "sdk/ontology/actions/placeSupplyOrder.ts",
+      "sha256": "510d00b79ee6ac8243c08e492858a6c5bcc848175fbc4f96a800a44acd829e3f"
+    },
+    {
+      "path": "sdk/ontology/actions/schedulePartyPlanSession.ts",
+      "sha256": "bbfd8b61076c523dcc9bd02d99b16ba3735cdb92e4f380bbe1477838aa6cdb2c"
+    },
+    {
+      "path": "sdk/ontology/actions/serviceVendingMachine.ts",
+      "sha256": "741e3bc6bc3157b04cd1482653b25e77fe0bc1b9cae97cb0836da7000818f638"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c6475bc824981ef63d87e7c89fdc2d76c9f7f9a63f4307a461a4ae3dbe71fa04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f4b7cb6366c45723a774386938833bbb78ca88f0de0750998409fe744af4bdea"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceConcern.ts",
+      "sha256": "ed8a2e7f2647ccdffc368e4db9a33dd610b1dd593e88e838696f492e0e3d0d6f"
+    },
+    {
+      "path": "sdk/ontology/objects/DoorToDoorRoute.ts",
+      "sha256": "a1e91ef54836f381a6a3133f2140b0f76a6fb04b33623853548cc29af7ddd7c2"
+    },
+    {
+      "path": "sdk/ontology/objects/PartyPlanSession.ts",
+      "sha256": "b6d98073b6b3319f30274b4b290e2d2bb3e43e9003f7250f5e004cf5507faa0f"
+    },
+    {
+      "path": "sdk/ontology/objects/RetailTransaction.ts",
+      "sha256": "12451e31344817385ac4d94437ceedcf9bdebf3563c989333bb76fe10f0e32b4"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "c37f701384766c399b4c995440d502df808892a99cd27b42e9bfdb0de8140471"
+    },
+    {
+      "path": "sdk/ontology/objects/VendingMachineUnit.ts",
+      "sha256": "63eeb38955118103c0f4b1813954204cdf28a20cb4991e1124ac1f56a8f1b544"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
